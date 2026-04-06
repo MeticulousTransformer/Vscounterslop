@@ -1,0 +1,93 @@
+{
+  "name": "linked-code",
+  "displayName": "Linked Code",
+  "description": "Highlight, warn, and inspect lines linked across your codebase using @link: annotations",
+  "version": "0.1.0",
+  "publisher": "linked-code",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "linkedCode.openPanel",
+        "title": "Linked Code: Open Panel for Current Line"
+      },
+      {
+        "command": "linkedCode.addLink",
+        "title": "Linked Code: Add @link Annotation to Line"
+      },
+      {
+        "command": "linkedCode.navigateNext",
+        "title": "Linked Code: Go to Next Linked Line"
+      },
+      {
+        "command": "linkedCode.navigatePrev",
+        "title": "Linked Code: Go to Previous Linked Line"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "linkedCode.openPanel",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "linkedCode.addLink",
+        "key": "ctrl+shift+k",
+        "mac": "cmd+shift+k",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "linkedCode.navigateNext",
+        "key": "alt+n",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "linkedCode.navigatePrev",
+        "key": "alt+p",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Linked Code",
+      "properties": {
+        "linkedCode.contextLines": {
+          "type": "number",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 20,
+          "description": "Number of context lines to show above and below each linked line in the panel"
+        },
+        "linkedCode.warnOnEdit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a warning when editing a line that belongs to a link group"
+        },
+        "linkedCode.highlightOnCursor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight all lines in the same link group when cursor lands on a linked line"
+        },
+        "linkedCode.autoOpenPanel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically open the Linked Code panel when cursor moves to a linked line"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0"
+  }
+}
